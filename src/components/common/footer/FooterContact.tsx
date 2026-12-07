@@ -1,5 +1,5 @@
 // import các icon
-import {Phone, Mail, Clock} from "lucide-react";
+// import {Phone, Mail, Clock} from "lucide-react";
 
 // import kiểu dữ liệu liên hệ
 import type {FooterContactData} from "../../types/footer.types"
