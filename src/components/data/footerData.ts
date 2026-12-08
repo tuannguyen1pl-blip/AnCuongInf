@@ -58,7 +58,7 @@ export const footerContact: FooterContactData = {
     workingHours: [
         {
             day: "Thứ 2 - Thứ 6",
-            time: "08:00 - 17h:30",
+            time: "08:00 - 17:30",
             isClosed: false,
         },
         {
