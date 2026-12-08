@@ -1,10 +1,9 @@
 // import các kiểu dữ liệu
 import type {
     HeroData,
-    QuickAccessItem,
     CompanyOverviewData,
     HomeCTAData,
-    AnnouncementData,
+    
 } from "../types/home.type"
 
 // Nội dung phần Hero
