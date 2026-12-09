@@ -12,12 +12,12 @@ export default function PaymentPreviewSection(
     {data}: PaymentPreviewSectionProps
 ) {
     return(
-        <section pb-14 md:pb-20>
-            <div className="site-">
+        <section className="pb-14 md:pb-20">
+            <div className="site-container">
                 {/* Khung chứa nội dung thanh toán  */}
                 <div className="
                 flex flex-col gap-6 rounded-2xl border p-6 lg:flex-row
-                lg:items-center lg:justify-between lg:p-8 max-w-7xl mx-auto
+                lg:items-center lg:justify-between lg:p-8
                 ">
                     {/* Nội dung bên trái  */}
                     <div className="flex items-start gap-4">

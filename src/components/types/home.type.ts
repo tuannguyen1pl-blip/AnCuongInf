@@ -28,7 +28,7 @@ export interface QuickAccessItem {
 export interface CompanyOverviewData {
     title: string;
     description: string;
-    bussinessAreas: string[];
+    businessAreas: string[];
 }
 
 // Cấu trúc dữ liệu phần điều hướng

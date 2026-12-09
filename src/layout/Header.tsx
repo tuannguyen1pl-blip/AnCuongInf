@@ -1,46 +1,91 @@
-import { Link, NavLink } from "react-router";
+import { useState } from "react";
+import { NavLink } from "react-router";
+import { Menu, X, Phone } from "lucide-react";
 
-const navigation = [
-    {label: "Trang chủ", path: "/"},
-    {label: "Doanh nghiệp", path: "/company"},
-    {label: "Hóa đơn", path: "/invoice"},
-    {label: "Thanh toán", path: "payment"},
-    {label: "Tài liệu", path: "/documents"},
-    {label: "Liên hệ", path: "/contact"},
-];
+import HeaderLogo from "../components/header/HeaderLogo";
+import DesktopNavigation from "../components/header/DesktopNavigation";
+import MobileNavigation from "../components/header/MobileNavigation";
 
-function Header() {
-    return(
-        <header className="bg-[#D6D8D9] justify-between ">
-            <div className="max-w-7xl mx-auto">
-                            <div className ="flex justify-between">
-                {/* 1. Logo cà tên công ty */}
-                <Link to="/">
-                <img src="public/images/logo/Logo.png" alt="" 
-                className="h-[60px]
-                w-[104px]
-                object-cover
-                object-[center_48%
-                md:h-[64px]
-                md:w[112px]
-                "/>
-                </Link>
+import { headerData } from "../components/data/headerData";
 
-                <nav className="flex gap-10 ">
-                    {navigation.map((item)=>
-                    (<NavLink
-                    className="flex items-center"
-                    key={item.path}
-                    to={item.path}
-                    end={item.path === "/"}>
-                        {item.label}
-                    </NavLink>))}
-                </nav>
-            </div>
+export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-            </div>
-        </header>
-    );
+  const toggleMenu = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+
+  return (
+    <header
+      className="
+        sticky top-0 z-50
+        mx-auto w-full max-w-7xl
+        border-b border-[var(--color-header-border)]
+        bg-[var(--color-header-bg)]
+        shadow-md
+      "
+    >
+      <div className="relative overflow-x-clip">
+        <div
+          className="
+            site-container relative z-10
+            flex h-[var(--header-height)] items-center justify-between gap-4
+            xl:h-[72px] xl:gap-6
+          "
+        >
+          {/* Logo */}
+          <HeaderLogo logo={headerData.logo} />
+
+          {/* Menu desktop */}
+          <DesktopNavigation items={headerData.navigation} />
+
+          {/* CTA desktop */}
+          <div className="hidden lg:flex lg:items-center">
+            <NavLink
+              to={headerData.contact.path}
+              className="
+                inline-flex items-center gap-2
+                rounded-lg bg-[var(--color-button)]
+                px-5 py-2.5 text-sm font-semibold text-white
+                transition-colors duration-200
+                hover:bg-[var(--color-button-hover)]
+              "
+            >
+              <Phone size={17} />
+              {headerData.contact.label}
+            </NavLink>
+          </div>
+
+          {/* Button mobile */}
+          <button
+            type="button"
+            onClick={toggleMenu}
+            aria-label={isMenuOpen ? "Đóng menu" : "Mở menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            className="
+              flex h-10 w-10 items-center justify-center rounded-lg
+              text-white transition-colors
+              hover:bg-white/10
+              lg:hidden
+            "
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Menu mobile */}
+      <MobileNavigation
+        items={headerData.navigation}
+        contact={headerData.contact}
+        isOpen={isMenuOpen}
+        onClose={closeMenu}
+      />
+    </header>
+  );
 }
-
-export default Header;

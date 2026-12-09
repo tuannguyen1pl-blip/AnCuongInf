@@ -1,1 +1,96 @@
 @import "tailwindcss";
+
+:root {
+  /* Header theme */
+  --color-header-bg: #111111;
+  --color-header-surface: #1A1A1A;
+  --color-header-text: #F5F5F5;
+  --color-header-text-muted: #CFCFCF;
+  --color-header-border: rgba(255, 255, 255, 0.08);
+  --color-header-logo-bg: #FFFFFF;
+  --color-header-active: #EB1F29;
+  --color-header-active-dark: #AF2024;
+
+  --header-height: 80px;
+}
+
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .site-container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .site-container {
+      padding-inline: 2rem;
+    }
+  }
+}
+
+.header-logo {
+  --logo-slant: 1.5rem;
+  --logo-stripe: 0.5rem;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 8rem;
+  height: 100%;
+  padding-inline-end: calc(var(--logo-slant) / 2 + var(--logo-stripe));
+}
+
+.header-logo::before,
+.header-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--logo-slant)) 100%,
+    0 100%
+  );
+}
+
+.header-logo::before {
+  background-color: var(--color-header-active);
+}
+
+.header-logo::after {
+  right: var(--logo-stripe);
+  background-color: var(--color-header-logo-bg);
+}
+
+.header-logo img {
+  display: block;
+  height: 85%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 64rem) {
+  .header-logo {
+    flex-basis: 10rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .header-logo {
+    --logo-slant: 3rem;
+    --logo-stripe: 1rem;
+    flex-basis: clamp(16rem, 22vw, 22rem);
+  }
+}

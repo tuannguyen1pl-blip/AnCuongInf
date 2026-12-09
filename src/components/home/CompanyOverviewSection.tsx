@@ -20,7 +20,7 @@ export default function CompanyOverviewSection(
     {data}: CompanyOverviewSectionProps
 ) {
     return (
-        <section className="site-container grid items-center gap-10 md:grid-cols-2 max-w-7xl mx-auto]">
+        <section className="site-container grid items-center gap-10 md:grid-cols-2">
             {/* Khối hình ảnh giới thiệu tạm thời */}
             <div className="flex min-h-64 flex-col items-center justify-center
             gap-4 rounded-2xl">
@@ -44,7 +44,7 @@ export default function CompanyOverviewSection(
 
                 {/* Danh sách lĩnh vực kinh doanh */}
                 <ul className="space-y-3">
-                    {data.bussinessAreas.map((area) => (
+                    {data.businessAreas.map((area) => (
                         <li
                         key={area}
                         className="flex items-center gap-3"

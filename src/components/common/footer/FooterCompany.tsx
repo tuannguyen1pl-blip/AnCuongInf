@@ -35,6 +35,7 @@ export default function FooterCompany(
                     className="mt-1 shrink-0 text-red-400"
                     aria-hidden="true"
                     />
+                    <span>{company.companyName}</span>
                 </li>
                 
 

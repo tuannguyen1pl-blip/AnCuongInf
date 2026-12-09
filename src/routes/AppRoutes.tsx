@@ -3,11 +3,12 @@ import MainLayout from "../layout/MainLayout"
 
 import HomePage from "../components/pages/HomePage"
 import CompanyPage from "../components/pages/CompanyPage"
-import InvoicePage from "../components/pages/InvoicePage"
+// import InvoicePage from "../components/pages/InvoicePage"
 import PaymentPage from "../components/pages/PaymentPage"
-import DocumentsPage from "../components/pages/DocumentPages"
+// import DocumentsPage from "../components/pages/DocumentPages"
 import ContactPage from "../components/pages/ContactPage"
 import NotFoundPage from "../components/pages/NotFoundPage"
+import CommingSoonPage from "../components/pages/CommingSoonPage"
 
 
 function AppRoutes() {
@@ -16,9 +17,9 @@ function AppRoutes() {
             <Route element={<MainLayout />}>
             <Route index element={<HomePage />} />
             <Route path="company" element={<CompanyPage />} />
-            <Route path="invoice" element={< InvoicePage/>} />
+            <Route path="invoice" element={< CommingSoonPage/>} />
             <Route path="payment" element={< PaymentPage/>} />
-            <Route path="documents" element={< DocumentsPage/>} />
+            <Route path="documents" element={< CommingSoonPage/>} />
             <Route path="contact" element={< ContactPage/>} />
             <Route path="*" element ={<NotFoundPage />} />
             </Route>
