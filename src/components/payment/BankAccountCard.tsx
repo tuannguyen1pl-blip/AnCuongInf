@@ -184,10 +184,13 @@ export default function BankAccountCard({
           <AccountField
             label="Chi nhánh"
             value={account.branch}
+            copyable={isReady}
           />
 
           <AccountField
-            label="Loại tiền tệ"
+            label="Swiftcode"
+            value={account.swiftcode}
+            copyable={isReady}
           />
 
           {/* Nút sao chép toàn bộ thông tin */}

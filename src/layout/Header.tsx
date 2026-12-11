@@ -23,10 +23,9 @@ export default function Header() {
     <header
       className="
         sticky top-0 z-50
-        mx-auto w-full max-w-7xl
-        border-b border-[var(--color-header-border)]
-        bg-[var(--color-header-bg)]
-        shadow-md
+        mx-auto w-full
+        border-[var(--color-header-border)]
+        bg-[var(--color-bg)] 
       "
     >
       <div className="relative overflow-x-clip">

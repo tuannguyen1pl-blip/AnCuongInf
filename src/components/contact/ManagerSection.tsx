@@ -1,33 +1,110 @@
-// import component dùng để hiển thị thông tin nhân viên
-import EmployeeCard from "./EmployeeCard"
-// Import kiểu dữ liệu Employee
-import type {Employee} from "../types/employee"
+import type { Employee } from "../types/contact";
 
-// Định nghĩa Props mà ManagerSection nhận được
 interface ManagerSectionProps {
-    // Manager có thể là một manager hoặc undefined
-    // trong trường hợp không tìm thấy người quản lý
-    manager: Employee | undefined;
+  manager: Employee;
 }
 
-// Khai báo Component và lấy manager từ Props
-function ManagerSection({manager}: ManagerSectionProps) {
-    // Nếu không có dữ liệu quản lý thì không ren dersection
-    if(!manager) {
-        return null;
-    }
-    // nếu có dữ liệu, trả về giao diện
-    return(
-        <section className="py-8">
-            <div className="mx-auto max-w-[1200px] px-4">
-                <h2 className="text-2xl font-bold">Quản lý kinh doanh</h2>
-                <p className="mt-2">Phụ trách điều phối và hỗ trợ khách hàng</p>
-                <div className="mt-6 max-w-3xl">
-                    <EmployeeCard employee={manager} />
-                </div>
-            </div>
-        </section>
-    )
-}
+export default function ManagerSection({
+  manager,
+}: ManagerSectionProps) {
+  return (
+    <section className="bg-white px-4 py-14 md:py-20">
+      <div className="mx-auto max-w-6xl">
 
-export default ManagerSection;
+        {/* Tiêu đề section */}
+        <div className="mb-10 text-center">
+          <p className="mb-2 text-sm font-semibold uppercase text-[var(--color-primary-dark)]">
+            Management
+          </p>
+
+          <h2 className="text-3xl font-bold">
+            Bộ phận quản lý
+          </h2>
+
+          <div className="mx-auto mt-4 h-1 w-12 bg-[var(--color-primary)]" />
+        </div>
+
+        {/* Thẻ quản lý */}
+        <div
+          className="
+            mx-auto flex max-w-3xl
+            flex-col items-center gap-8
+            rounded-2xl border
+            border-[var(--color-border)]
+            bg-white p-8 shadow-sm
+            md:flex-row
+          "
+        >
+          {/* Ảnh đại diện */}
+          <div
+            className="
+              flex h-44 w-44 shrink-0
+              items-center justify-center
+              overflow-hidden rounded-xl
+              bg-[var(--color-primary-light)]
+            "
+          >
+            {manager.avatar ? (
+              <img
+                src={manager.avatar}
+                alt={manager.fullName}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <span className="text-5xl font-bold text-[var(--color-primary-dark)]">
+                {manager.fullName.charAt(0)}
+              </span>
+            )}
+          </div>
+
+          {/* Thông tin quản lý */}
+          <div className="flex-1 text-center md:text-left">
+            <h3 className="text-2xl font-bold">
+              {manager.fullName}
+            </h3>
+
+            <p className="mt-2 font-medium text-[var(--color-primary-dark)]">
+              {manager.position}
+            </p>
+
+            <p className="my-4 leading-relaxed text-[var(--color-text-secondary)]">
+              {manager.description}
+            </p>
+
+            {manager.phone && (
+              <a
+                href={`tel:${manager.phone}`}
+                className="block font-medium"
+              >
+                {manager.phone}
+              </a>
+            )}
+
+            {manager.email && (
+              <a
+                href={`mailto:${manager.email}`}
+                className="mt-2 block break-all text-sm"
+              >
+                {manager.email}
+              </a>
+            )}
+
+            {manager.phone && (
+              <a
+                href={`tel:${manager.phone}`}
+                className="
+                  mt-5 inline-block rounded-lg
+                  bg-[var(--color-button)]
+                  px-6 py-3 text-white
+                  hover:bg-[var(--color-button-hover)]
+                "
+              >
+                Liên hệ ngay
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

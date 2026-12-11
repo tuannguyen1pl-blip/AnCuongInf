@@ -11,8 +11,9 @@ export const bankAccounts: BankAccount[] = [
     accountHolder: "CÔNG TY TNHH ĐẦU TƯ VÀ DỊCH VỤ AN CƯỜNG",
     branch: "Chi nhánh Đông Đô - Phòng giao dịch Thanh Xuân",
     logo: "",
-    qrImage: "public/images/qr/QR AC.jpg",
+    qrImage: "public/images/qr/README.png",
     isPrimary: true,
+    swiftcode: "ASCBVNVX"
     }
     
 ]

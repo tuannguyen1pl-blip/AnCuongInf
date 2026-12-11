@@ -20,7 +20,7 @@ export default function CompanyOverviewSection(
     {data}: CompanyOverviewSectionProps
 ) {
     return (
-        <section className="site-container grid items-center gap-10 md:grid-cols-2">
+        <section className=" grid items-center gap-10 md:grid-cols-2 bg-[var(--color-bg-secondary)]">
             {/* Khối hình ảnh giới thiệu tạm thời */}
             <div className="flex min-h-64 flex-col items-center justify-center
             gap-4 rounded-2xl">

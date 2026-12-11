@@ -58,7 +58,7 @@ export default function FooterCompany(
                     className="mt-1 shrink-0 text-red-400"
                     arian-hidden="true"
                     />
-                    <span>{company.address} || "Đang cập nhật"</span>
+                    <span>{company.address || "Đang cập nhật"}</span>
                 </li>
             </ul>
             

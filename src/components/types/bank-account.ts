@@ -10,4 +10,5 @@ export interface BankAccount {
     logo?: string;
     qrImage: string;
     isPrimary: boolean;
+    swiftcode: string;
 }

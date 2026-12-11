@@ -12,7 +12,7 @@ export default function PaymentPreviewSection(
     {data}: PaymentPreviewSectionProps
 ) {
     return(
-        <section className="pb-14 md:pb-20">
+        <section className="pb-14 md:pb-20 bg-[var(--color-bg-secondary)]" >
             <div className="site-container">
                 {/* Khung chứa nội dung thanh toán  */}
                 <div className="

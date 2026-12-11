@@ -14,10 +14,12 @@ export default function ContactSection({
     data,
 }: ContactSectionProps) {
     return(
-        <section>
+        <section
+        className="bg-[var(--color-bg-secondary)]">
             <div className="site-container
             flex flex-col items-center gap-5
-            text-center">
+            text-center
+            ">
                 {/* icon hỗ trựo khách hàng */}
                 <Headset size={42} strokeWidth={1.5} />
                 {/* Tiêu đề */}

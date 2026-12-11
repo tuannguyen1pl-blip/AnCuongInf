@@ -17,7 +17,7 @@ export default function HeaderLogo(
                 <img
                 src={logo.src}
                 alt={logo.alt}
-                // className="h-[52px] w-auto object-contain md:h-[58px]" />
+                className="h-[200px] w-auto object-contain md:h-[58px]"
                 />
         </Link>
     )

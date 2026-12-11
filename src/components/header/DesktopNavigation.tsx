@@ -24,8 +24,8 @@ export default function DesktopNavigation(
                 transition-all duration-200
                 ${
                     isActive
-                    ? "bg-[var(--color-header-active)] text-white shadow-sm"
-                    : "text-[var(--color-header-text)] hover:gt-white/5 hover:text-white"
+                    ? "bg-[var(--color-primary-dark)] text-white shadow-sm"
+                    : "text-[var(--color-header-text)] hover:gt-white/5 hover:bg-[var(--color-primary)]"
                 }
                 `
                 }

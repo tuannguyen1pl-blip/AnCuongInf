@@ -1,5 +1,5 @@
 // Import các component con
-import FooterBrand from "./FooterBrand";
+// import FooterBrand from "./FooterBrand";
 import FooterCompany from "./FooterCompany";
 import FooterLinks from "./FooterLinks";
 import FooterContact from "./FooterContact";
@@ -11,7 +11,7 @@ import {
   footerCompany,
   footerLinks,
   footerContact,
-  footerSocialLinks,
+  // footerSocialLinks,
   footerLegalLinks,
 } from "../../data/footerData";
 
@@ -34,16 +34,16 @@ export default function Footer() {
         <div
           className="
             grid grid-cols-1 gap-10
-            sm:grid-cols-2
-            lg:grid-cols-4
+            sm:grid-cols-1
+            lg:grid-cols-3
           "
         >
 
           {/* Cột 1: Nhận diện thương hiệu */}
-          <FooterBrand
+          {/* <FooterBrand
             brand={footerBrand}
             socialLinks={footerSocialLinks}
-          />
+          /> */}
 
           {/* Cột 2: Thông tin doanh nghiệp */}
           <FooterCompany company={footerCompany} />

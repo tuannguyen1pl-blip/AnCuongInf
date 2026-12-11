@@ -22,13 +22,15 @@ export default function HeroSection({
 }: HeroSectionProps) {
   return (
     // Sử dụng gradient đã khai báo trong index.css
-    <section className="relative overflow-hidden bg-[image:var(--gradient-primary)]">
+    <section className="relative overflow-hidden bg-[var(--color-bg-secondary)]">
 
       {/* Container giới hạn chiều rộng nội dung */}
       <div className="site-container grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
 
         {/* Nội dung bên trái */}
-        <div className="space-y-5">
+        <div className="
+        rounded-2xl
+        space-y-5 bg-[var(--color-bg)]">
 
           {/* Tiêu đề phụ */}
           <p className="text-sm font-semibold uppercase tracking-widest">
@@ -74,7 +76,9 @@ export default function HeroSection({
         </div>
 
         {/* Khối tiện ích bên phải */}
-        <div className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm md:p-8">
+        <div className="
+        bg-[var(--color-bg)]
+        rounded-2xl border border-white/20 p-6 backdrop-blur-sm md:p-8">
 
           <h2 className="mb-5 text-lg font-semibold">
             Hỗ trợ khách hàng

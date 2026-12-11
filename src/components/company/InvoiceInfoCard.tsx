@@ -72,6 +72,11 @@ export default function InvoiceInfoCard(
                             </dd>
                         </div>
 
+                        {/* Sao chép từng thông tin */}
+                        <CopyButton
+                        value={field.value}
+                        language={information.language}
+                        iconOnly />
 
 
                     </div>

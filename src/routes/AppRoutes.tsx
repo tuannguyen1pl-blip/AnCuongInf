@@ -20,7 +20,7 @@ function AppRoutes() {
             <Route path="invoice" element={< CommingSoonPage/>} />
             <Route path="payment" element={< PaymentPage/>} />
             <Route path="documents" element={< CommingSoonPage/>} />
-            <Route path="contact" element={< ContactPage/>} />
+            <Route path="contact" element={<ContactPage/>} />
             <Route path="*" element ={<NotFoundPage />} />
             </Route>
 
